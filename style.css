@@ -1,0 +1,683 @@
+:root {
+  --bg-cream: #fbf3ea;
+  --bg-warm: #fff8f1;
+  --rose-soft: #f8c6cd;
+  --rose-mid: #e67386;
+  --rose-deep: #b5364a;
+  --ink: #3a2426;
+  --muted: #7c595c;
+  --card-bg: rgba(255, 253, 249, 0.9);
+  --border-soft: #efe0d6;
+  --shadow-soft: 0 12px 28px rgba(88, 48, 52, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Georgia", "Times New Roman", serif;
+  background: radial-gradient(circle at 50% 18%, var(--bg-warm) 0%, var(--bg-cream) 75%);
+  color: var(--ink);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* AMBIENT PARTICLES & BALLOONS CANVAS */
+#ambient-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* FLOATING MUSIC BUTTON (COMPACT UNTUK HP) */
+.music-btn {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid #e8cbc7;
+  background: rgba(255, 252, 248, 0.94);
+  backdrop-filter: blur(8px);
+  color: var(--rose-deep);
+  font-family: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(181, 54, 74, 0.14);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.music-btn:active {
+  transform: scale(0.95);
+}
+
+.music-btn.playing {
+  border-color: var(--rose-mid);
+  background: #fff0f2;
+}
+
+.music-btn.playing #music-icon {
+  display: inline-block;
+  animation: musicBounce 1.2s ease-in-out infinite;
+}
+
+@keyframes musicBounce {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.2) rotate(-8deg); }
+}
+
+/* STAGE 1: INTRO HEART & ARROW (FULL 100dvh HP ANDROID) */
+.screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px 18px;
+}
+
+#intro-screen {
+  z-index: 30;
+  background: radial-gradient(circle at 50% 45%, rgba(253, 229, 232, 0.88) 0%, rgba(251, 243, 234, 0.9) 70%);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+}
+
+#intro-screen.hide {
+  opacity: 0;
+  transform: scale(1.05);
+  pointer-events: none;
+}
+
+.intro-subtitle {
+  font-style: italic;
+  color: var(--muted);
+  font-size: 0.98rem;
+  margin-bottom: 14px;
+  letter-spacing: 0.3px;
+  animation: fadeFloat 3s ease-in-out infinite;
+}
+
+@keyframes fadeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.heart-stage {
+  position: relative;
+  width: 190px;
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heart-aura {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 128, 154, 0.38) 0%, rgba(255, 128, 154, 0) 72%);
+  animation: pulseAura 2.4s ease-in-out infinite;
+}
+
+.heart-ring {
+  position: absolute;
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(181, 54, 74, 0.28);
+  animation: spinSlow 14s linear infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.big-heart {
+  position: relative;
+  z-index: 2;
+  font-size: 4.4rem;
+  filter: drop-shadow(0 10px 20px rgba(214, 72, 102, 0.3));
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease;
+}
+
+.big-heart.hit {
+  transform: scale(1.34) rotate(-8deg);
+  filter: drop-shadow(0 14px 28px rgba(224, 56, 94, 0.55));
+}
+
+.flying-arrow {
+  position: absolute;
+  left: -40px;
+  bottom: -35px;
+  font-size: 1.9rem;
+  opacity: 0;
+  transform: rotate(-38deg);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.flying-arrow.shoot {
+  opacity: 1;
+  animation: arrowFly 0.52s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+
+@keyframes arrowFly {
+  0% {
+    left: -48px;
+    bottom: -42px;
+    opacity: 0;
+    transform: scale(0.8) rotate(-38deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    left: 68px;
+    bottom: 70px;
+    opacity: 0;
+    transform: scale(1.12) rotate(-38deg);
+  }
+}
+
+@keyframes pulseAura {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.09); opacity: 1; }
+}
+
+.pull-hint {
+  margin-top: 18px;
+  font-size: 0.72rem;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.release-btn {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  background: #fff;
+  border: 1px solid #e6c9c5;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  color: var(--rose-deep);
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(181, 54, 74, 0.14);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.release-btn:active {
+  transform: scale(0.96);
+  background: #fff3f5;
+}
+
+/* STAGE 2: DRAMATIC BANNER (PROPORSIONAL LAYAR HP) */
+.banner-screen {
+  z-index: 20;
+  background: linear-gradient(135deg, #861e2e 0%, #b5364a 52%, #751726 100%);
+  color: #fff6f6;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+  overflow: hidden;
+}
+
+.banner-screen.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.letterbox-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 9dvh;
+  background: #140709;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.letterbox-bar.top {
+  top: 0;
+  transform: translateY(-100%);
+}
+
+.letterbox-bar.bottom {
+  bottom: 0;
+  transform: translateY(100%);
+}
+
+.banner-screen.show .letterbox-bar.top,
+.banner-screen.show .letterbox-bar.bottom {
+  transform: translateY(0);
+}
+
+.banner-content {
+  position: relative;
+  z-index: 2;
+  max-width: 390px;
+  padding: 0 12px;
+  transform: translateY(14px);
+  opacity: 0;
+  transition: transform 0.8s ease 0.2s, opacity 0.8s ease 0.2s;
+}
+
+.banner-screen.show .banner-content {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.banner-tag {
+  font-style: italic;
+  opacity: 0.88;
+  margin-bottom: 8px;
+  font-size: 0.96rem;
+}
+
+.banner-title {
+  font-size: 2.45rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.1;
+  text-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+}
+
+.banner-name {
+  margin-top: 8px;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: #ffe2e6;
+}
+
+.banner-sub {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* STAGE 3: MAIN PAGE (KHUSUS LEBAR HP ANDROID 360px - 430px) */
+.main-page {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 58px 14px 64px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.main-page.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-item.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.top-header {
+  text-align: center;
+  margin-bottom: 18px;
+  padding: 0 4px;
+}
+
+.top-header .kicker {
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+  margin-bottom: 6px;
+}
+
+.top-header h1 {
+  font-size: 1.62rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.header-sub {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* BLOOMING TREE SECTION (COMPACT & RAPI DI HP) */
+.tree-section {
+  background: var(--card-bg);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border-soft);
+  border-radius: 22px;
+  padding: 18px 12px 20px;
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.tree-glow {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(255, 155, 174, 0.25) 0%, rgba(255, 155, 174, 0) 70%);
+  pointer-events: none;
+}
+
+.tree-canvas-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 330px;
+  height: 235px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+svg.tree-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.trunk-path {
+  stroke: url(#barkGrad);
+  stroke-width: 11;
+  stroke-linecap: round;
+  fill: none;
+  stroke-dasharray: 440;
+  stroke-dashoffset: 440;
+  transition: stroke-dashoffset 1.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.branch-path {
+  stroke: url(#barkGrad);
+  stroke-width: 6.5;
+  stroke-linecap: round;
+  fill: none;
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  transition: stroke-dashoffset 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
+}
+
+.grown .trunk-path,
+.grown .branch-path {
+  stroke-dashoffset: 0;
+}
+
+.blossom {
+  opacity: 0;
+  transform: scale(0.15);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+.blossom.bloom {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.milestone-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.badge {
+  background: #fdf0ef;
+  border: 1px solid #f1d3cf;
+  color: var(--rose-deep);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+}
+
+/* HIGHLIGHTS STACK (1 KOLOM RAPI UNTUK LAYAR HP) */
+.highlights-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.highlight-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  padding: 16px 16px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(88, 48, 52, 0.05);
+  transition: transform 0.25s ease;
+}
+
+.highlight-card:active {
+  transform: scale(0.985);
+}
+
+.highlight-icon {
+  font-size: 1.85rem;
+  margin-bottom: 6px;
+  display: inline-block;
+}
+
+.highlight-card h3 {
+  font-size: 1rem;
+  margin-bottom: 5px;
+  color: var(--rose-deep);
+}
+
+.highlight-card p {
+  font-size: 0.87rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* LETTER CARD (NYAMAN DIBACA DI HP) */
+.letter-card {
+  margin-top: 16px;
+  background: var(--card-bg);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border-soft);
+  border-radius: 22px;
+  padding: 26px 18px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.letter-pill {
+  display: inline-block;
+  background: #fbe7ea;
+  color: var(--rose-deep);
+  font-size: 0.75rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.letter-card h2 {
+  font-size: 1.42rem;
+  line-height: 1.3;
+  color: var(--rose-deep);
+  margin-bottom: 14px;
+}
+
+.letter-body {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.letter-body p + p {
+  margin-top: 12px;
+}
+
+.letter-sign {
+  margin-top: 18px;
+  font-style: italic;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.gift-btn {
+  margin-top: 22px;
+  width: 100%;
+  max-width: 240px;
+  min-height: 46px;
+  background: linear-gradient(135deg, #c73e53 0%, #9e293b 100%);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(181, 54, 74, 0.28);
+  transition: transform 0.2s ease;
+}
+
+.gift-btn:active {
+  transform: scale(0.96);
+}
+
+/* MODAL GIFT (PAS DI LAYAR HP) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(33, 15, 18, 0.6);
+  backdrop-filter: blur(5px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 70;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-box {
+  position: relative;
+  background: #fffdf9;
+  border: 1px solid #f0ded8;
+  border-radius: 22px;
+  max-width: 350px;
+  width: 100%;
+  padding: 26px 20px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+  animation: popIn 0.35s cubic-bezier(0.22, 1.3, 0.36, 1);
+  overflow: hidden;
+}
+
+.gift-burst {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 1.2rem;
+  opacity: 0.65;
+  animation: spinSlow 9s linear infinite;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.88) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-box .gift-emoji {
+  font-size: 2.6rem;
+  margin-bottom: 10px;
+}
+
+.modal-box h3 {
+  color: var(--rose-deep);
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+
+.modal-box p {
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 0.9rem;
+  margin-bottom: 18px;
+}
+
+.close-btn {
+  background: #f4e3e1;
+  color: var(--rose-deep);
+  border: none;
+  border-radius: 999px;
+  padding: 9px 22px;
+  min-height: 40px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* FLOATING PETALS & CONFETTI */
+.petal {
+  position: fixed;
+  top: -28px;
+  pointer-events: none;
+  z-index: 45;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-20px) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(106dvh) translateX(28px) rotate(420deg);
+    opacity: 0.8;
+  }
+}
