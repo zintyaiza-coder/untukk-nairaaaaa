@@ -7,146 +7,191 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Audio dari awal sampai akhir -->
   <audio id="bg-music" src="lagu1.mp3" loop preload="auto"></audio>
 
-  <!-- Tombol kontrol musik melayang -->
   <button id="music-toggle" class="music-btn" type="button" aria-label="Kontrol musik">
     <span id="music-icon">🎵</span>
     <span id="music-label">Putar Musik</span>
   </button>
 
-  <!-- Kanvas partikel cahaya & balon warna-warni berterbangan -->
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
 
-  <!-- STAGE 1: INTRO HEART & ARROW -->
+  <!-- STAGE 1: BUSUR PANAH & HATI -->
   <section id="intro-screen" class="screen">
-    <p class="intro-subtitle">a little something for nainai</p>
+    <p class="intro-subtitle">a sweet seventeen wish for nainai</p>
 
-    <div class="heart-stage" id="heart-stage">
-      <div class="heart-aura"></div>
-      <div class="heart-ring"></div>
-      <div class="big-heart" id="intro-heart">🩷</div>
-      <div class="flying-arrow" id="flying-arrow" aria-hidden="true">🏹</div>
+    <div class="archery-stage" id="archery-stage">
+      <!-- Busur & anak panah -->
+      <svg class="bow-svg" id="bow-svg" viewBox="0 0 140 160" aria-hidden="true">
+        <path class="bow-wood" d="M36 16 C88 45, 88 115, 36 144" />
+        <line class="bow-string" id="bow-string" x1="36" y1="16" x2="36" y2="144" />
+        <g class="arrow-assembly" id="arrow-assembly">
+          <line x1="22" y1="80" x2="96" y2="80" stroke="#7c4738" stroke-width="3.5" stroke-linecap="round" />
+          <polygon points="104,80 90,74 93,80 90,86" fill="#b5364a" />
+          <polygon points="22,80 12,74 16,80 12,86" fill="#e67386" />
+        </g>
+      </svg>
+
+      <!-- Target Hati -->
+      <div class="target-wrap">
+        <div class="heart-aura"></div>
+        <div class="big-heart" id="intro-heart">🩷</div>
+      </div>
     </div>
 
-    <p class="pull-hint">pull &amp; release the arrow</p>
+    <p class="pull-hint">tarik &amp; lepaskan panahnya ke hati</p>
     <button class="release-btn" id="release-btn" type="button">
-      <span>Lepaskan Panah</span>
-      <span class="btn-spark">✦</span>
+      <span>🏹 Lepaskan Panah</span>
     </button>
   </section>
 
-  <!-- STAGE 2: DRAMATIC BANNER -->
+  <!-- STAGE 2: BANNER + KUE ULANG TAHUN -->
   <section id="banner-screen" class="screen banner-screen">
     <div class="letterbox-bar top"></div>
+
     <div class="banner-content">
-      <p class="banner-tag">make a wish...</p>
+      <p class="banner-tag">make a wish, Nainai...</p>
+
+      <!-- Ilustrasi Kue Sweet Seventeen (Tanpa Foto) -->
+      <div class="cake-wrap" aria-label="Kue ulang tahun sweet seventeen">
+        <div class="cake-flame">✨</div>
+        <div class="cake-candle">17</div>
+        <div class="cake-tier top-tier"></div>
+        <div class="cake-tier bottom-tier"></div>
+        <div class="cake-plate"></div>
+      </div>
+
       <h1 class="banner-title">Happy Birthday</h1>
-      <p class="banner-name">for Nainai • Sweet Seventeen</p>
-      <p class="banner-sub">6 Desember 2009 — 17 Tahun ✨</p>
+      <p class="banner-name">Nainai • Sweet Seventeen</p>
+      <p class="banner-sub">6 Desember 2009 — 17 Tahun 🎂</p>
     </div>
+
     <div class="letterbox-bar bottom"></div>
   </section>
 
-  <!-- STAGE 3: MAIN BLOOMING WISHES PAGE -->
+  <!-- STAGE 3: HALAMAN UTAMA INTERAKTIF (BABAK DEMI BABAK BIAR NGGAK JENUH) -->
   <main id="main-page" class="main-page">
-    <header class="top-header reveal-item">
-      <p class="kicker">Blooming Wishes • 06 Desember</p>
-      <h1>Happy Sweet Seventeen, Nainai! 🎂</h1>
-      <p class="header-sub">Lahir 6 Desember 2009 • Resmi menginjak usia 17 tahun</p>
+    <header class="top-header">
+      <p class="kicker">06 Desember 2009 • 17 Tahun</p>
+      <h1>Sweet Seventeen, Nainai! 🌸</h1>
+      <p class="header-sub">Klik "Lanjut" atau scroll pelan tiap babaknya</p>
     </header>
 
-    <!-- BLOOMING TREE CARD -->
-    <section class="tree-section reveal-item" id="tree-card">
-      <div class="tree-glow"></div>
-      <div class="tree-canvas-wrap">
-        <svg class="tree-svg" viewBox="0 0 400 265" aria-label="Pohon mekar dengan bunga berbentuk hati">
+    <!-- BABAK 1: POHON HATI MEKAR + KUE MINI -->
+    <section class="scene-card active-scene" id="scene-1">
+      <div class="scene-head">
+        <span class="scene-step">Babak 1 / 3</span>
+        <span class="scene-badge">🎂 17th Blooming Tree</span>
+      </div>
+
+      <div class="tree-canvas-wrap" id="tree-card">
+        <svg class="tree-svg" viewBox="0 0 360 250" aria-label="Pohon bunga hati mekar">
           <defs>
             <linearGradient id="barkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#9b6755" />
-              <stop offset="100%" stop-color="#6f4335" />
+              <stop offset="0%" stop-color="#9e6956" />
+              <stop offset="100%" stop-color="#6b3e30" />
             </linearGradient>
           </defs>
 
-          <!-- Batang & cabang -->
-          <path class="trunk-path" d="M200 256 C198 208, 202 166, 200 118" />
-          <path class="branch-path" d="M200 168 C168 148, 142 130, 120 106" />
-          <path class="branch-path" d="M200 156 C232 138, 258 120, 282 98" />
-          <path class="branch-path" d="M200 132 C180 106, 166 90, 152 72" />
-          <path class="branch-path" d="M200 128 C220 104, 236 88, 252 70" />
+          <!-- Batang & ranting melengkung organik -->
+          <path class="trunk-path" d="M180 244 C176 202, 185 162, 180 116" />
+          <path class="branch-path" d="M180 166 C148 150, 122 134, 102 110" />
+          <path class="branch-path" d="M180 156 C212 140, 238 124, 260 102" />
+          <path class="branch-path" d="M180 132 C162 108, 148 92, 136 74" />
+          <path class="branch-path" d="M180 128 C198 106, 214 90, 228 72" />
+          <path class="branch-path" d="M180 122 C178 96, 180 78, 180 62" />
 
-          <!-- Bunga-bunga hati di-generate oleh script.js -->
           <g id="bloom-group"></g>
         </svg>
       </div>
 
-      <div class="milestone-badges">
-        <span class="badge">🗓️ 6 Desember 2009</span>
-        <span class="badge">🎉 17 Tahun</span>
-        <span class="badge">🌸 Sweet Seventeen Nainai</span>
+      <p class="scene-caption">
+        Setiap bunga kecil ini mewakili doa baik buat Nainai di usia ke-17.
+      </p>
+
+      <div class="scene-nav">
+        <button class="next-btn" data-next="scene-2" type="button">Lanjut ke Pesan 17 Tahun →</button>
       </div>
     </section>
 
-    <!-- NO-PHOTO HIGHLIGHTS -->
-    <section class="highlights-grid reveal-item">
-      <article class="highlight-card">
-        <div class="highlight-icon">🪪</div>
-        <h3>Babak Baru Usia 17</h3>
-        <p>Hari yang istimewa buat Nainai—penuh semangat baru, cerita seru, dan langkah yang makin percaya diri.</p>
-      </article>
+    <!-- BABAK 2: HIGHLIGHT SWEET SEVENTEEN (INTERAKTIF PILIH KARTU) -->
+    <section class="scene-card" id="scene-2">
+      <div class="scene-head">
+        <span class="scene-step">Babak 2 / 3</span>
+        <span class="scene-badge">✨ 17 Highlights</span>
+      </div>
 
-      <article class="highlight-card">
-        <div class="highlight-icon">🌙</div>
-        <h3>Harapan &amp; Cahaya</h3>
-        <p>Semoga setiap doa dan mimpi yang Nainai simpan pelan-pelan mekar jadi kenyataan di waktu terbaiknya.</p>
-      </article>
+      <h2 class="scene-title">Babak Baru Nainai</h2>
+      <p class="scene-desc">Tap salah satu kartu di bawah buat buka pesannya:</p>
 
-      <article class="highlight-card">
-        <div class="highlight-icon">🎈</div>
-        <h3>Rayakan Diri Sendiri</h3>
-        <p>Selamat menikmati hari ulang tahunmu, Nainai—semoga harimu penuh tawa, hangat, dan kejutan manis.</p>
-      </article>
+      <div class="tab-pills" role="tablist">
+        <button class="pill-btn active" data-tab="tab-1" type="button">🪪 Usia 17</button>
+        <button class="pill-btn" data-tab="tab-2" type="button">🌙 Harapan</button>
+        <button class="pill-btn" data-tab="tab-3" type="button">🎈 Hari Ini</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-1">
+        <div class="panel-emoji">🪪✨</div>
+        <h3>Resmi Sweet Seventeen</h3>
+        <p>Lahir 6 Desember 2009, sekarang genap 17 tahun. Semoga langkah Nainai ke depan makin mantap, berani, dan penuh cerita seru!</p>
+      </div>
+
+      <div class="tab-panel" id="tab-2">
+        <div class="panel-emoji">🌙🌸</div>
+        <h3>Mimpi &amp; Cahaya</h3>
+        <p>Semoga semua hal baik yang lagi Nainai usahain pelan-pelan nemuin jalannya dan jadi kenyataan di waktu terbaik.</p>
+      </div>
+
+      <div class="tab-panel" id="tab-3">
+        <div class="panel-emoji">🎈🎂</div>
+        <h3>Selamat Berulang Tahun</h3>
+        <p>Hari ini waktunya Nainai senyum lebih lebar, ketawa lepas, dan ngerayain perjalanan seru sampai umur 17 ini.</p>
+      </div>
+
+      <div class="scene-nav">
+        <button class="back-btn" data-back="scene-1" type="button">← Kembali</button>
+        <button class="next-btn" data-next="scene-3" type="button">Buka Surat Ucapan →</button>
+      </div>
     </section>
 
-    <!-- LETTER CARD -->
-    <article class="letter-card reveal-item">
-      <span class="letter-pill">💌 A Sweet Seventeen Note for Nainai</span>
-      <h2>Selamat Ulang Tahun, Nainai!</h2>
-      <div class="letter-body">
-        <p>
-          Nggak kerasa ya, dari <strong>6 Desember 2009</strong> sampai sekarang Nainai udah
-          genap <strong>17 tahun</strong>—selamat datang di fase <em>Sweet Seventeen</em>!
-        </p>
-        <p>
-          Semoga di usia ketujuh belas ini Nainai selalu dikelilingi hal-hal baik, hati yang
-          lebih lapang, pikiran yang tenang, dan orang-orang tulus yang selalu ada buat
-          nge-support Nainai.
-        </p>
-        <p>
-          Terus tumbuh jadi pribadi yang hebat, jangan lupa istirahat kalau capek, dan semoga
-          setiap hari ke depannya selalu punya alasan kecil untuk bikin Nainai tersenyum.
-        </p>
+    <!-- BABAK 3: SURAT UCAPAN & SEND A GIFT -->
+    <section class="scene-card" id="scene-3">
+      <div class="scene-head">
+        <span class="scene-step">Babak 3 / 3</span>
+        <span class="scene-badge">💌 For Nainai</span>
       </div>
-      <p class="letter-sign">— Selamat Sweet Seventeen, Nainai! —</p>
 
-      <button class="gift-btn" id="open-gift-btn" type="button">
-        <span>🎁 Send a Gift</span>
-      </button>
-    </article>
+      <h2 class="scene-title">Selamat Ulang Tahun, Nainai!</h2>
+
+      <div class="letter-box">
+        <p>
+          Nggak kerasa ya, dari <strong>6 Desember 2009</strong> sampai sekarang Nainai udah genap <strong>17 tahun</strong>—selamat datang di fase <em>Sweet Seventeen</em>!
+        </p>
+        <p>
+          Semoga di usia ketujuh belas ini Nainai selalu dikelilingi hal-hal baik, hati yang lebih lapang, pikiran yang adem, dan orang-orang tulus yang selalu dukung Nainai.
+        </p>
+        <p>
+          Jangan lupa jaga diri, istirahat kalau lagi capek, dan semoga hari-hari ke depannya selalu bikin Nainai bahagia.
+        </p>
+        <p class="letter-sign">— Happy Sweet Seventeen, Nainai! —</p>
+      </div>
+
+      <div class="scene-nav">
+        <button class="back-btn" data-back="scene-2" type="button">← Kembali</button>
+        <button class="gift-btn" id="open-gift-btn" type="button">🎁 Send a Gift</button>
+      </div>
+    </section>
   </main>
 
-  <!-- GIFT MODAL -->
+  <!-- MODAL GIFT -->
   <div class="modal-backdrop" id="gift-modal" role="dialog" aria-modal="true" aria-labelledby="gift-title">
     <div class="modal-box">
-      <div class="gift-burst" aria-hidden="true">✨</div>
       <div class="gift-emoji">🎂💖🥂</div>
-      <h3 id="gift-title">Special Gift for Nainai!</h3>
+      <h3 id="gift-title">Sweet Seventeen Gift for Nainai!</h3>
       <p>
-        Kado spesial buat Nainai yang ke-17: doa terbaik, keberuntungan yang ngalir terus,
-        dan kebahagiaan yang nggak ada habisnya. Happy 17th birthday, Nainai!
+        Doa terbaik, keberuntungan yang ngalir terus, dan hari-hari penuh senyum buat Nainai yang ke-17. Happy birthday, Nainai!
       </p>
-      <button class="close-btn" id="close-gift-btn" type="button">Tutup Kejutan</button>
+      <button class="close-btn" id="close-gift-btn" type="button">Tutup</button>
     </div>
   </div>
 
